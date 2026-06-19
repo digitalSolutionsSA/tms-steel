@@ -1,0 +1,24 @@
+# TMS Steel – Image Guide
+
+Place your images in this folder: `public/images/`
+
+| Filename | Description | Where used |
+|---|---|---|
+| `logo.png` | TMS logo (the one with TMS arc/red text) | Navbar, Footer, browser tab |
+| `lsf-building-1.jpg` | LSF building photo (front view from WhatsApp) | About section |
+| `lsf-building-2.jpg` | LSF building photo (angle/side view) | Products → LSF Buildings card |
+| `steel-door-frame.jpg` | Steel door frames (the tall silver frame photo) | Products → Steel Door Frames card |
+| `steel-door.jpg` | Steel door (single panel door photo) | Products → Steel Doors card |
+| `combi-door.jpg` | Combi door photo | Products → Combi Doors card |
+| `steel-windows.jpg` | Steel windows photo | Products → Steel Windows card |
+| `ibr-roofing.jpg` | IBR roof sheeting photo | Products → IBR Roof Sheeting card |
+| `corrugated-sheets.jpg` | Corrugated sheets photo | Products → Corrugated Sheets card |
+| `snap-lock-sheeting.jpg` | Snap lock sheeting photo | Products → Snap Lock Sheeting card |
+| `lsf-truss.jpg` | LSF truss photo (the triangular roof structure) | Products → LSF Roof Trusses card |
+| `lsf-frame.jpg` | LSF wall frame construction photo | Products → LSF Wall Frames card |
+| `powder-coating.jpg` | Powder coating photo (if available) | Products → Powder Coating card |
+
+## Tips
+- JPG is fine. Keep files under 500KB each for fast loading.
+- Minimum recommended size: 800×600px
+- The site will show a placeholder with the filename if an image is missing — so you can add images one by one.
