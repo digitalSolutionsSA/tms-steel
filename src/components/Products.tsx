@@ -1,7 +1,18 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 
-const products = [
+type Product = {
+  id: string
+  title: string
+  subtitle: string
+  desc: string
+  image: string
+  tag: string | null
+  fit?: 'cover' | 'contain'
+  position?: string
+}
+
+const products: Product[] = [
   {
     id: 'lsf-building',
     title: 'LSF Buildings',
