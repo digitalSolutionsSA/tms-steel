@@ -119,7 +119,7 @@ export default function About() {
               <img
                 src="/images/lsf-building-1.jpeg"
                 alt="TMS Steel LSF building"
-                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', display: 'block' }}
                 onError={(e) => {
                   const el = e.target as HTMLImageElement
                   el.style.display = 'none'

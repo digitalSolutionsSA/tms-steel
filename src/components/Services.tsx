@@ -25,7 +25,7 @@ const steps = [
   {
     step: '05',
     title: 'Delivery / Collection',
-    desc: 'Products are delivered to site or available for collection from our premises at 23 Houtkop Road, Unitas Park.',
+    desc: 'Delivered to site on our own trucks, or available for collection from our premises at 23 Houtkop Road, Unitas Park.',
   },
 ]
 
@@ -83,6 +83,16 @@ const whyUs = [
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Own Delivery Trucks',
+    desc: 'We run our own truck fleet for deliveries — no waiting on third-party couriers, so your order gets to site on time.',
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <rect x="1" y="7" width="14" height="11" rx="1" /><path d="M15 10h3.5a1 1 0 0 1 .8.4l2.2 2.9a1 1 0 0 1 .2.6V18a1 1 0 0 1-1 1H15" />
+        <circle cx="6" cy="19" r="2" /><circle cx="18" cy="19" r="2" />
       </svg>
     ),
   },

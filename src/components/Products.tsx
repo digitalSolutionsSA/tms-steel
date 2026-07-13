@@ -8,6 +8,7 @@ const products = [
     subtitle: 'Light Steel Frame Structures',
     desc: 'Complete light steel frame buildings — homes, offices, wendy houses — manufactured with our own LSF machine for fast, precise construction.',
     image: '/images/lsf-building-2.jpeg',
+    position: 'center 30%',
     tag: 'FLAGSHIP',
   },
   {
@@ -16,6 +17,7 @@ const products = [
     subtitle: 'Heavy-Duty Frames',
     desc: 'Robust steel door frames manufactured in-house to precise specifications. Compatible with all standard and custom door sizes.',
     image: '/images/steel-door-frame.jpeg',
+    fit: 'contain',
     tag: null,
   },
   {
@@ -24,6 +26,7 @@ const products = [
     subtitle: 'Security & Style',
     desc: 'Solid steel panel doors for residential and commercial use. Durable, secure, and available in multiple finishes via powder coating.',
     image: '/images/steel-door.jpeg',
+    fit: 'contain',
     tag: null,
   },
   {
@@ -32,7 +35,16 @@ const products = [
     subtitle: 'Combination Door Systems',
     desc: 'Steel combi doors combining security with ventilation. Ideal for homes, offices and light industrial applications.',
     image: '/images/combi-door.jpeg',
+    fit: 'contain',
     tag: null,
+  },
+  {
+    id: 'container-office',
+    title: 'Container Conversions',
+    subtitle: 'Container-to-Office',
+    desc: 'Shipping containers converted into fully-fitted site offices — doors, windows and insulation included. Delivered to site on our own trucks.',
+    image: '/images/container-office.jpeg',
+    tag: 'NEW',
   },
   {
     id: 'steel-windows',
@@ -40,6 +52,7 @@ const products = [
     subtitle: 'Various Sizes Available',
     desc: 'Custom-manufactured steel windows in a range of sizes. Strong, weather-resistant, and available with powder coat finishes.',
     image: '/images/steel-windows.jpeg',
+    fit: 'contain',
     tag: 'CUSTOM SIZES',
   },
   {
@@ -79,15 +92,25 @@ const products = [
     title: 'LSF Wall Frames',
     subtitle: 'Full Structural Systems',
     desc: 'Complete LSF wall frame systems for multi-storey construction. Manufactured to engineering specifications with full structural integrity.',
-    image: '/images/lsf-frame.jpeg',
+    image: '/images/lsf-wall-2.jpeg',
+    tag: null,
+  },
+  {
+    id: 'electric-box',
+    title: 'Electric Boxes',
+    subtitle: 'Custom Steel Enclosures',
+    desc: 'Robust steel electric boxes manufactured in-house to size, with powder coating available in any colour for a durable, weatherproof finish.',
+    image: '/images/electric-box.jpeg',
+    fit: 'contain',
     tag: null,
   },
   {
     id: 'powder-coating',
     title: 'Powder Coating',
     subtitle: 'Professional Finish Service',
-    desc: 'In-house powder coating in a wide range of colours. Applied to steel doors, windows, frames and any other steel components.',
-    image: '/images/powder-coating.jpeg',
+    desc: 'In-house powder coating in a wide range of colours. Applied to steel doors, windows, frames, electric boxes and any other steel components.',
+    image: '/images/electric-box-powder.jpeg',
+    fit: 'contain',
     tag: 'SERVICE',
   },
 ]
@@ -115,12 +138,24 @@ function ProductCard({ product, index }: { product: typeof products[0]; index: n
       onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--steel-border)')}
     >
       {/* Image */}
-      <div style={{ position: 'relative', aspectRatio: '4/3', background: 'var(--steel-mid)', overflow: 'hidden' }}>
+      <div style={{
+        position: 'relative',
+        aspectRatio: '4/3',
+        background: product.fit === 'contain' ? '#f2f2f2' : 'var(--steel-mid)',
+        overflow: 'hidden',
+      }}>
         <img
           src={product.image}
           alt={product.title}
           loading="lazy"
-          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.5s ease' }}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: product.fit ?? 'cover',
+            objectPosition: product.position ?? 'center',
+            display: 'block',
+            transition: 'transform 0.5s ease',
+          }}
           onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.05)')}
           onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}
           onError={(e) => {

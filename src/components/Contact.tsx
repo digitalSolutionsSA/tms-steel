@@ -259,7 +259,9 @@ export default function Contact() {
                     <option>Snap Lock Sheeting</option>
                     <option>LSF Roof Trusses</option>
                     <option>LSF Wall Frames</option>
+                    <option>Electric Boxes</option>
                     <option>Powder Coating</option>
+                    <option>Container Conversions</option>
                     <option>Other / Multiple</option>
                   </select>
                 </div>
