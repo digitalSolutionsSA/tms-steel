@@ -129,7 +129,7 @@ export default function About() {
                 onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--steel-border)')}
               >
                 <img
-                  src="/images/lsf-building.jpg"
+                  src="/images/lsf-building-1.jpg"
                   alt="TMS Steel LSF building — click to view catalogue"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', display: 'block' }}
                   onError={(e) => {
