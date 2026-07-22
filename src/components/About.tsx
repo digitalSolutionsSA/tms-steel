@@ -107,33 +107,68 @@ export default function About() {
             animate={inView ? 'visible' : 'hidden'}
             style={{ position: 'relative' }}
           >
-            {/* Main image */}
-            <div style={{
-              borderRadius: '4px',
-              overflow: 'hidden',
-              border: '1px solid var(--steel-border)',
-              aspectRatio: '4/3',
-              background: 'var(--steel-panel)',
-              position: 'relative',
-            }}>
-              <img
-                src="/images/lsf-building-1.jpeg"
-                alt="TMS Steel LSF building"
-                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', display: 'block' }}
-                onError={(e) => {
-                  const el = e.target as HTMLImageElement
-                  el.style.display = 'none'
-                  const parent = el.parentElement!
-                  parent.innerHTML = `
-                    <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;color:#555">
-                      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
-                      </svg>
-                      <span style="font-size:0.8rem;font-family:var(--font-heading);letter-spacing:0.1em">ADD: lsf-building-1.jpg</span>
-                    </div>`
-                }}
-              />
-            </div>
+            {/* Main image — click to open catalogue */}
+            <a
+              href="/CATALOGUE.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="View our product catalogue"
+              style={{ display: 'block', textDecoration: 'none' }}
+            >
+              <div style={{
+                borderRadius: '4px',
+                overflow: 'hidden',
+                border: '1px solid var(--steel-border)',
+                aspectRatio: '4/3',
+                background: 'var(--steel-panel)',
+                position: 'relative',
+                cursor: 'pointer',
+                transition: 'border-color 0.3s',
+              }}
+                onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--red)')}
+                onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--steel-border)')}
+              >
+                <img
+                  src="/images/lsf-building.jpg"
+                  alt="TMS Steel LSF building — click to view catalogue"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', display: 'block' }}
+                  onError={(e) => {
+                    const el = e.target as HTMLImageElement
+                    el.style.display = 'none'
+                    const parent = el.parentElement!
+                    parent.innerHTML = `
+                      <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;color:#555">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+                        </svg>
+                        <span style="font-size:0.8rem;font-family:var(--font-heading);letter-spacing:0.1em">ADD: lsf-building-1.jpg</span>
+                      </div>`
+                  }}
+                />
+                {/* Catalogue overlay hint */}
+                <div style={{
+                  position: 'absolute',
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  background: 'linear-gradient(transparent, rgba(0,0,0,0.7))',
+                  padding: '1.5rem 1rem 0.75rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  color: 'white',
+                  fontSize: '0.75rem',
+                  fontFamily: 'var(--font-heading)',
+                  letterSpacing: '0.1em',
+                }}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                  VIEW CATALOGUE
+                </div>
+              </div>
+            </a>
             {/* Accent badge */}
             <div style={{
               position: 'absolute',
