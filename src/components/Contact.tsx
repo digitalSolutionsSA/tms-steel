@@ -7,14 +7,35 @@ export default function Contact() {
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const [error, setError] = useState<string | null>(null)
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setLoading(true)
-    // Replace with real form submission logic (e.g. EmailJS, Netlify Forms, backend API)
-    setTimeout(() => {
-      setLoading(false)
+    setError(null)
+
+    const form = e.currentTarget
+    const data = {
+      name: (form.elements.namedItem('name') as HTMLInputElement).value,
+      phone: (form.elements.namedItem('phone') as HTMLInputElement).value,
+      email: (form.elements.namedItem('email') as HTMLInputElement).value,
+      product: (form.elements.namedItem('product') as HTMLSelectElement).value,
+      message: (form.elements.namedItem('message') as HTMLTextAreaElement).value,
+    }
+
+    try {
+      const res = await fetch('/.netlify/functions/send-enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+      if (!res.ok) throw new Error('Failed to send')
       setSent(true)
-    }, 1200)
+    } catch {
+      setError('Something went wrong. Please call us on 071 876 8163.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   const inputStyle: React.CSSProperties = {
@@ -302,6 +323,12 @@ export default function Contact() {
                 >
                   {loading ? 'SENDING...' : 'SEND ENQUIRY'}
                 </button>
+
+                {error && (
+                  <p style={{ color: 'var(--red)', fontSize: '0.85rem', textAlign: 'center', margin: 0 }}>
+                    {error}
+                  </p>
+                )}
 
                 <p style={{ color: 'var(--gray-mid)', fontSize: '0.8rem', textAlign: 'center' }}>
                   Or call us directly: <a href="tel:0718768163" style={{ color: 'var(--red)', textDecoration: 'none' }}>071 876 8163</a>
